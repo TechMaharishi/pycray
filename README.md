@@ -4,10 +4,10 @@ A sleek, modern event management application built with **Next.js**, **TypeScrip
 
 ## 📸 Screenshots  
 
-### Events Page  
+### Screenshort 1  
 ![Screenshot 1](/public/screenshort-1.png)  
 
-### Add & Manage Events  
+### Screenshort 2
 ![Screenshot 2](/public/screenshort-2.png)
 
 ## ✨ Features
