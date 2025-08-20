@@ -2,6 +2,14 @@
 
 A sleek, modern event management application built with **Next.js**, **TypeScript**, and **Zustand** for state management.
 
+## 📸 Screenshots  
+
+### Events Page  
+![Screenshot 1](/screenshot-1.png)  
+
+### Add & Manage Events  
+![Screenshot 2](/screenshot-2.png)
+
 ## ✨ Features
 
 * 📅 Create events with names and dates
