@@ -13,7 +13,7 @@ interface EventFormData {
 export function EventForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const addEvent = useEventStore((state) => state.addEvent);
-  
+
   const {
     register,
     handleSubmit,
@@ -23,14 +23,14 @@ export function EventForm() {
 
   const onSubmit = async (data: EventFormData) => {
     setIsSubmitting(true);
-    
+
     await new Promise((resolve) => setTimeout(resolve, 300));
-    
+
     addEvent({
       name: data.name.trim(),
       date: data.date,
     });
-    
+
     reset();
     setIsSubmitting(false);
   };
@@ -45,7 +45,7 @@ export function EventForm() {
             </h2>
             <p className="text-gray-500 text-sm">Plan something amazing</p>
           </div>
-          
+
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div className="group">
               <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2 transition-colors group-focus-within:text-blue-600">
@@ -66,13 +66,14 @@ export function EventForm() {
                       message: 'Event name must be less than 100 characters',
                     },
                   })}
-                  className={`w-full px-4 py-4 bg-white/50 backdrop-blur-sm border-2 rounded-2xl focus:outline-none focus:ring-4 transition-all duration-300 placeholder:text-gray-400 ${
-                    errors.name 
-                      ? 'border-red-300 focus:border-red-500 focus:ring-red-500/20' 
+                  className={`w-full px-4 py-4 bg-white/50 backdrop-blur-sm border-2 rounded-2xl text-gray-900 
+    focus:outline-none focus:ring-4 transition-all duration-300 placeholder:text-gray-400 ${errors.name
+                      ? 'border-red-300 focus:border-red-500 focus:ring-red-500/20'
                       : 'border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:ring-blue-500/20'
-                  }`}
+                    }`}
                   placeholder="Enter your event name"
                 />
+
                 <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/10 to-indigo-500/10 opacity-0 transition-opacity duration-300 pointer-events-none group-focus-within:opacity-100"></div>
               </div>
               {errors.name && (
@@ -97,18 +98,17 @@ export function EventForm() {
                       const selectedDate = new Date(value);
                       const today = new Date();
                       today.setHours(0, 0, 0, 0);
-                      
+
                       if (selectedDate < today) {
                         return 'Event date cannot be in the past';
                       }
                       return true;
                     },
                   })}
-                  className={`w-full px-4 py-4 bg-white/50 backdrop-blur-sm border-2 rounded-2xl focus:outline-none focus:ring-4 transition-all duration-300 ${
-                    errors.date 
-                      ? 'border-red-300 focus:border-red-500 focus:ring-red-500/20' 
-                      : 'border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:ring-blue-500/20'
-                  }`}
+                  className={`w-full px-4 py-4 bg-white/50 backdrop-blur-sm border-2 rounded-2xl focus:outline-none focus:ring-4 transition-all duration-300 ${errors.date
+                    ? 'border-red-300 focus:border-red-500 focus:ring-red-500/20'
+                    : 'border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:ring-blue-500/20'
+                    }`}
                   min={new Date().toISOString().split('T')[0]}
                 />
                 <Calendar className="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
@@ -125,11 +125,10 @@ export function EventForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`group relative w-full py-4 px-6 rounded-2xl font-semibold text-white overflow-hidden transition-all duration-500 transform ${
-                isSubmitting
-                  ? 'bg-gray-400 cursor-not-allowed scale-95'
-                  : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 active:scale-95'
-              }`}
+              className={`group relative w-full py-4 px-6 rounded-2xl font-semibold text-white overflow-hidden transition-all duration-500 transform ${isSubmitting
+                ? 'bg-gray-400 cursor-not-allowed scale-95'
+                : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 active:scale-95'
+                }`}
             >
               <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <div className="relative flex items-center justify-center">
